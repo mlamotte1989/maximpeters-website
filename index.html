@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maxim Peters BV – Aannemer Limburg</title>
+  <meta name="description" content="Maxim Peters BV – Uw betrouwbare aannemer voor nieuwbouw, villabouw, renovatie en projectontwikkeling in Limburg." />
+  <meta name="keywords" content="aannemer, nieuwbouw, renovatie, villabouw, projectontwikkeling, Limburg, Hasselt" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://maximpeters.be/" />
+  <meta property="og:title" content="Maxim Peters BV – Aannemer Limburg" />
+  <meta property="og:description" content="Nieuwbouw, villabouw, renovatie en projectontwikkeling in Limburg." />
+  <meta property="og:url" content="https://maximpeters.be/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #FFFFFF;
+      --off:     #F8F7F5;
+      --ink:     #111110;
+      --muted:   #6B6A67;
+      --border:  #E3E1DC;
+      --gold:    #8A6E34;
+      --serif:   'Instrument Serif', Georgia, serif;
+      --sans:    'Inter', system-ui, sans-serif;
+      --ease:    cubic-bezier(.16,1,.3,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      background: rgba(255,255,255,0);
+      border-bottom: 1px solid transparent;
+      transition: background .35s var(--ease), border-color .35s var(--ease);
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,.96);
+      border-color: var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo img {
+      height: 30px;
+      display: block;
+      filter: brightness(0);
+      opacity: .85;
+      transition: opacity .2s;
+    }
+    .nav-logo img:hover { opacity: .55; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: .8125rem;
+      letter-spacing: .01em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: .45rem 1.1rem !important;
+      background: var(--ink) !important;
+      color: var(--white) !important;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      letter-spacing: .04em !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: transform .25s, opacity .25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: var(--white);
+      z-index: 99;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 clamp(1.5rem, 8vw, 5rem);
+      gap: 1.75rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--serif); font-size: clamp(2rem, 7vw, 3.25rem); color: var(--ink); text-decoration: none; }
+
+    /* ─── SHARED ─── */
+    section { padding: clamp(4.5rem, 9vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+    .label {
+      display: block;
+      font-size: .6875rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .heading {
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+    }
+    .heading em { font-style: italic; }
+    .body-text { font-size: .9375rem; line-height: 1.75; color: var(--muted); max-width: 540px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1.5rem;
+      font-size: .8125rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all .2s var(--ease);
+    }
+    .btn-dark { background: var(--ink); color: var(--white); border: 1px solid var(--ink); }
+    .btn-dark:hover { background: var(--gold); border-color: var(--gold); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding-top: calc(64px + clamp(3.5rem, 7vw, 5.5rem));
+      padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+    }
+    .hero-text .heading { margin: 1rem 0 1.25rem; }
+    .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+    .hero-visual { display: flex; flex-direction: column; gap: .75rem; }
+    .img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .img-grid img, .hero-visual > img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+    }
+    .hero-visual > img { aspect-ratio: 16/8; }
+    .img-grid img { aspect-ratio: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .6rem 1rem;
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: .8125rem;
+      color: var(--muted);
+    }
+    .hero-badge strong { color: var(--ink); font-weight: 500; }
+
+    /* ─── STATS ─── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--off);
+      padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+      gap: 2rem;
+    }
+    .stat { display: flex; flex-direction: column; gap: .2rem; }
+    .stat-n { font-family: var(--serif); font-size: 2.25rem; line-height: 1; }
+    .stat-l { font-size: .8125rem; color: var(--muted); }
+
+    /* ─── DIENSTEN ─── */
+    #diensten { background: var(--ink); }
+    #diensten .label { color: rgba(255,255,255,.35); }
+    #diensten .heading { color: var(--white); }
+
+    .diensten-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .dienst {
+      padding: 2rem 2rem 2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .dienst + .dienst { border-left: 1px solid rgba(255,255,255,.1); padding-left: 2rem; }
+    @media (max-width: 600px) {
+      .dienst + .dienst { border-left: none; padding-left: 0; }
+    }
+    .dienst-n { font-size: .75rem; letter-spacing: .1em; color: rgba(255,255,255,.2); font-weight: 500; margin-bottom: 1.25rem; }
+    .dienst h3 { font-family: var(--serif); font-size: 1.375rem; font-weight: 400; color: var(--white); margin-bottom: .65rem; }
+    .dienst p { font-size: .875rem; line-height: 1.7; color: rgba(255,255,255,.45); }
+    .dienst-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1.25rem;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      transition: gap .2s;
+    }
+    .dienst-link:hover { gap: .75rem; }
+
+    /* ─── OVER ONS ─── */
+    #over-ons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 2rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .val { display: flex; flex-direction: column; gap: .2rem; }
+    .val strong { font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .val span { font-size: .875rem; color: var(--muted); }
+
+    .over-img-wrap { position: relative; }
+    .over-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border-radius: 3px; }
+    .over-tag {
+      position: absolute;
+      bottom: 1.25rem; left: 1.25rem; right: 1.25rem;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1rem 1.15rem;
+    }
+    .over-tag p { font-family: var(--serif); font-size: 1rem; line-height: 1.45; color: var(--ink); }
+    .over-tag cite { font-style: normal; font-size: .75rem; color: var(--muted); margin-top: .3rem; display: block; }
+
+    /* ─── REALISATIES ─── */
+    #realisaties { background: var(--off); }
+    .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin: 2.5rem 0 1.75rem; }
+    .flt {
+      padding: .35rem .9rem;
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .flt.active, .flt:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+    .porto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: .75rem; }
+    .pi { position: relative; overflow: hidden; border-radius: 3px; background: var(--border); }
+    .pi img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+    .pi:hover img { transform: scale(1.04); }
+    .pi-ov {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(17,17,16,.82) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: flex-end;
+      padding: 1.15rem;
+    }
+    .pi:hover .pi-ov { opacity: 1; }
+    .pi-t { font-family: var(--serif); font-size: 1rem; font-weight: 400; color: var(--white); line-height: 1.3; }
+    .pi-c { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-top: .2rem; }
+    .pi.hidden { display: none; }
+
+    /* ─── CONTACT ─── */
+    #contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .cd { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 2.25rem; }
+    .cd-row { display: flex; flex-direction: column; gap: .2rem; }
+    .cd-lbl { font-size: .6875rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+    .cd-val { font-size: .9375rem; color: var(--ink); }
+    .cd-val a { color: var(--ink); text-decoration: none; }
+    .cd-val a:hover { color: var(--gold); }
+
+    .form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { display: flex; flex-direction: column; gap: .35rem; }
+    .fg label { font-size: .6875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .fg input, .fg textarea, .fg select {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: .6rem .75rem;
+      font-family: var(--sans);
+      font-size: .9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .15s;
+      width: 100%;
+      appearance: none;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: var(--muted); opacity: .5; }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--ink); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .form-note { font-size: .75rem; color: var(--muted); opacity: .65; }
+    .btn-send {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.5rem;
+      background: var(--ink); color: var(--white);
+      font-family: var(--sans); font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer;
+      transition: background .2s; align-self: flex-start;
+    }
+    .btn-send:hover { background: var(--gold); }
+    .btn-send svg { transition: transform .2s; }
+    .btn-send:hover svg { transform: translateX(3px); }
+    .msg-ok, .msg-err { display: none; padding: .85rem 1rem; border-radius: 2px; font-size: .875rem; }
+    .msg-ok { background: rgba(138,110,52,.08); border-left: 2px solid var(--gold); color: var(--muted); }
+    .msg-err { background: rgba(180,60,60,.07); border-left: 2px solid #c04040; color: #c04040; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--off);
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo img { height: 22px; filter: brightness(0); opacity: .45; }
+    footer p { font-size: .8rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    /* ─── COOKIE ─── */
+    #ck-banner {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      width: min(520px, 92vw);
+      background: var(--ink); color: rgba(255,255,255,.6);
+      padding: .9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      border-radius: 3px; font-size: .8rem; z-index: 200;
+      transition: opacity .35s, transform .35s;
+    }
+    #ck-banner.gone { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(12px); }
+    .ck-btn { white-space: nowrap; padding: .4rem .9rem; background: var(--gold); color: #fff; border: none; border-radius: 2px; font-size: .75rem; font-weight: 500; cursor: pointer; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    .a0 { opacity: 0; animation: fadeUp .7s var(--ease) .1s forwards; }
+    .a1 { opacity: 0; animation: fadeUp .7s var(--ease) .25s forwards; }
+    .a2 { opacity: 0; animation: fadeUp .7s var(--ease) .4s forwards; }
+    .a3 { opacity: 0; animation: fadeUp .7s var(--ease) .55s forwards; }
+
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .rv.on { opacity: 1; transform: none; }
+    .rv.d1 { transition-delay: .1s; } .rv.d2 { transition-delay: .2s; } .rv.d3 { transition-delay: .3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      #home { grid-template-columns: 1fr; padding-top: calc(64px + 2.5rem); }
+      .hero-visual { order: -1; }
+      .hero-visual > img { aspect-ratio: 16/7; }
+      #over-ons, #contact { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 3.5rem 1.25rem; }
+      .stats-bar { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <img src="https://maximpeters.be/wp-content/uploads/2020/09/logo_grijs_zonderachtergrond.png" alt="Maxim Peters BV" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#realisaties">Realisaties</a></li>
+    <li><a href="#over-ons">Over ons</a></li>
+    <li><a href="#contact" class="nav-cta">Offerte aanvragen</a></li>
+  </ul>
+  <button class="hamburger" id="hbg" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mob">
+  <a href="#diensten" class="mob-lnk">Diensten</a>
+  <a href="#realisaties" class="mob-lnk">Realisaties</a>
+  <a href="#over-ons" class="mob-lnk">Over ons</a>
+  <a href="#contact" class="mob-lnk">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" style="padding-left:clamp(1.5rem,5vw,4rem);padding-right:clamp(1.5rem,5vw,4rem);">
+  <div class="hero-text">
+    <span class="label a0">Aannemer — Limburg, België</span>
+    <h1 class="heading a1">Bouw met<br /><em>karakter</em><br />& vakmanschap.</h1>
+    <p class="body-text a2">Nieuwbouw, villabouw, renovatie en projectontwikkeling in Limburg. Kwaliteit, betrouwbaarheid & passie zijn onze kernwaarden.</p>
+    <div class="hero-actions a3">
+      <a href="#realisaties" class="btn btn-dark">Bekijk projecten</a>
+      <a href="#contact" class="btn btn-ghost">Offerte aanvragen</a>
+    </div>
+  </div>
+  <div class="hero-visual a2">
+    <img src="https://maximpeters.be/wp-content/uploads/2020/12/Werf-Hasselt-5-scaled-e1607026575160.jpg" alt="Bouwproject Hasselt" loading="eager" />
+    <div class="img-grid">
+      <img src="https://maximpeters.be/wp-content/uploads/2023/10/Wijerstraat-1-570x570.jpg" alt="Nieuwbouw Spalbeek" loading="eager" />
+      <img src="https://maximpeters.be/wp-content/uploads/2023/10/Dormaalstraat-1-570x570.jpg" alt="Nieuwbouw Hasselt" loading="eager" />
+    </div>
+    <div class="hero-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="opacity:.6"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 7.5l2 1.5L9.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Erkend aannemer &nbsp;·&nbsp; <strong>+32 471 30 37 50</strong>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat rv"><span class="stat-n">10+</span><span class="stat-l">Jaar ervaring</span></div>
+  <div class="stat rv d1"><span class="stat-n">50+</span><span class="stat-l">Projecten gerealiseerd</span></div>
+  <div class="stat rv d2"><span class="stat-n">100%</span><span class="stat-l">Klanttevredenheid</span></div>
+  <div class="stat rv d3"><span class="stat-n">Limburg</span><span class="stat-l">Werkgebied</span></div>
+</div>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <span class="label rv">Wat wij doen</span>
+  <h2 class="heading rv d1">Onze <em>diensten</em></h2>
+  <div class="diensten-grid">
+    <div class="dienst rv">
+      <div class="dienst-n">01</div>
+      <h3>Nieuwbouw</h3>
+      <p>Van fundering tot afwerking – wij begeleiden u door het volledige bouwproces. Zowel voor grote als kleine projecten.</p>
+      <a href="#contact" class="dienst-link">Meer info <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="dienst rv d1">
+      <div class="dienst-n">02</div>
+      <h3>Villabouw</h3>
+      <p>Uw villa realiseren met oog voor detail en duurzame materialen. Kwaliteit die generaties meegaat.</p>
+      <a href="#contact" class="dienst-link">Meer info <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="dienst rv d2">
+      <div class="dienst-n">03</div>
+      <h3>Renovatie</h3>
+      <p>Volledige verbouwingen of gerichte renovatiewerken – wij brengen elk project tot een goed eind.</p>
+      <a href="#contact" class="dienst-link">Meer info <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="dienst rv d3">
+      <div class="dienst-n">04</div>
+      <h3>Projectontwikkeling</h3>
+      <p>Betrouwbare partner voor projectontwikkelaars. Ervaring met appartementsgebouwen en meergezinswoningen.</p>
+      <a href="#contact" class="dienst-link">Meer info <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over-ons">
+  <div>
+    <span class="label rv">Wie zijn wij</span>
+    <h2 class="heading rv d1">Passie voor<br /><em>bouwen</em></h2>
+    <p class="body-text rv d2" style="margin-top:1.25rem;">Maxim Peters heeft jarenlang ervaring opgedaan bij een gerenommeerd Limburgs bouwbedrijf. Als zelfstandig projectleider voor bouwpromotoren leerden wij ook de klantzijde kennen – een inzicht dat vandaag centraal staat in elke samenwerking.</p>
+    <div class="values-grid rv d2">
+      <div class="val"><strong>Kwaliteit</strong><span>Norm, niet uitzondering</span></div>
+      <div class="val"><strong>Betrouwbaarheid</strong><span>In elke fase</span></div>
+      <div class="val"><strong>Passie</strong><span>Vakmanschap & detail</span></div>
+      <div class="val"><strong>Klantgericht</strong><span>100% tevredenheid</span></div>
+    </div>
+    <div style="margin-top:2rem;" class="rv d3">
+      <a href="#contact" class="btn btn-dark">Vrijblijvend contact</a>
+    </div>
+  </div>
+  <div class="over-img-wrap rv d2">
+    <img class="over-img" src="https://maximpeters.be/wp-content/uploads/2020/12/Kortessem-8-scaled-e1607025765751.jpg" alt="Bouwproject Kortessem" loading="lazy" />
+    <div class="over-tag">
+      <p>"Kwaliteit, betrouwbaarheid & passie zijn de kernwaarden van de onderneming."</p>
+      <cite>— Maxim Peters BV</cite>
+    </div>
+  </div>
+</section>
+
+<!-- REALISATIES -->
+<section id="realisaties">
+  <span class="label rv">Onze projecten</span>
+  <h2 class="heading rv d1"><em>Realisaties</em></h2>
+  <div class="filters rv d2">
+    <button class="flt active" data-f="all">Alles</button>
+    <button class="flt" data-f="nieuwbouw">Nieuwbouw</button>
+    <button class="flt" data-f="renovatie">Renovatie</button>
+    <button class="flt" data-f="projectontwikkeling">Projectontwikkeling</button>
+    <button class="flt" data-f="kleine-werken">Kleine werken</button>
+  </div>
+  <div class="porto-grid">
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2021/01/Werf-Lummen-10-570x570.jpg" alt="Tweewoonst Lummen" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Tweewoonst Lummen</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Wijerstraat-1-570x570.jpg" alt="Tweewoonst Spalbeek" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Nieuwbouw Tweewoonst Spalbeek</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Sluisstraat-3-570x570.jpg" alt="Eengezinswoning Diepenbeek" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Eengezinswoning Diepenbeek</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Dormaalstraat-1-570x570.jpg" alt="Tweewoonst Hasselt" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Nieuwbouw Tweewoonst Hasselt</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw projectontwikkeling"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Erasmuslaan-2-570x570.jpg" alt="Appartementen Hasselt Erasmuslaan" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Appartementen Hasselt – Erasmuslaan</div><div class="pi-c">Nieuwbouw / Projectontwikkeling</div></div></div></div>
+    <div class="pi" data-cat="renovatie"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Herestraat-2-570x570.jpg" alt="Renovatie Kortessem" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Renovatie Eengezinswoning Kortessem</div><div class="pi-c">Renovatie</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Zandstraat-1-570x570.jpg" alt="Eengezinswoning Hoeselt" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Eengezinswoning Hoeselt</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Keizerlindestraat-5-570x570.jpg" alt="Eengezinswoning Spalbeek" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Eengezinswoning Spalbeek</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw projectontwikkeling"><img src="https://maximpeters.be/wp-content/uploads/2023/10/Kiewitstraat-1-570x570.jpg" alt="Appartementen Kiewitstraat" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Appartementen Hasselt – Kiewitstraat</div><div class="pi-c">Nieuwbouw / Projectontwikkeling</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw"><img src="https://maximpeters.be/wp-content/uploads/2020/09/holsbeek-11-570x570.jpg" alt="Moderne villa Holsbeek" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Moderne villa Holsbeek</div><div class="pi-c">Nieuwbouw</div></div></div></div>
+    <div class="pi" data-cat="renovatie"><img src="https://maximpeters.be/wp-content/uploads/2021/01/Werf-Hasselt-4-570x570.jpg" alt="Renovatie rijwoning Hasselt" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Renovatie rijwoning Hasselt</div><div class="pi-c">Renovatie</div></div></div></div>
+    <div class="pi" data-cat="nieuwbouw projectontwikkeling"><img src="https://maximpeters.be/wp-content/uploads/2020/06/Stationstraat-2-570x570.jpg" alt="Projectwoningen Kortessem" loading="lazy"><div class="pi-ov"><div><div class="pi-t">5 Projectwoningen Kortessem</div><div class="pi-c">Projectontwikkeling</div></div></div></div>
+    <div class="pi" data-cat="kleine-werken"><img src="https://maximpeters.be/wp-content/uploads/2021/01/Stevoort-garage-1-570x570.jpg" alt="Garage Stevoort" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Garage / Technische ruimte Stevoort</div><div class="pi-c">Kleine werken</div></div></div></div>
+    <div class="pi" data-cat="kleine-werken"><img src="https://maximpeters.be/wp-content/uploads/2021/01/foto-vijver-570x570.jpg" alt="Vijver Hasselt" loading="lazy"><div class="pi-ov"><div><div class="pi-t">Aanleg vijver Hasselt</div><div class="pi-c">Kleine werken</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <span class="label rv">Neem contact op</span>
+    <h2 class="heading rv d1">Laten we<br /><em>samenwerken</em></h2>
+    <p class="body-text rv d2" style="margin-top:1.25rem;">Vrijblijvend een offerte aanvragen of meer informatie wensen? We beantwoorden uw vraag zo snel mogelijk.</p>
+    <div class="cd rv d2">
+      <div class="cd-row"><span class="cd-lbl">Adres</span><span class="cd-val">Plankeweidelaan 6, Limburg</span></div>
+      <div class="cd-row"><span class="cd-lbl">Telefoon</span><span class="cd-val"><a href="tel:+32471303750">+32 471 30 37 50</a></span></div>
+      <div class="cd-row"><span class="cd-lbl">E-mail</span><span class="cd-val"><a href="mailto:info@maximpeters.be">info@maximpeters.be</a></span></div>
+    </div>
+  </div>
+  <div class="rv d2">
+    <form class="form" id="cf" novalidate>
+      <div class="form-row">
+        <div class="fg"><label for="naam">Naam *</label><input type="text" id="naam" name="naam" required placeholder="Jan Janssen" autocomplete="name" /></div>
+        <div class="fg"><label for="email">E-mail *</label><input type="email" id="email" name="email" required placeholder="jan@voorbeeld.be" autocomplete="email" /></div>
+      </div>
+      <div class="fg"><label for="tel">Telefoon</label><input type="tel" id="tel" name="tel" placeholder="+32 ..." autocomplete="tel" /></div>
+      <div class="fg">
+        <label for="dienst">Type project</label>
+        <select id="dienst" name="dienst">
+          <option value="">Selecteer een dienst</option>
+          <option>Nieuwbouw</option><option>Villabouw</option><option>Renovatie</option><option>Projectontwikkeling</option><option>Andere</option>
+        </select>
+      </div>
+      <div class="fg"><label for="msg">Bericht *</label><textarea id="msg" name="msg" required rows="4" placeholder="Vertel ons over uw project…"></textarea></div>
+      <p class="form-note">* Verplichte velden. Uw gegevens worden enkel gebruikt om uw vraag te beantwoorden.</p>
+      <button type="submit" class="btn-send">
+        Verstuur bericht
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="msg-ok" id="ok">Bedankt! We nemen zo snel mogelijk contact met u op.</div>
+      <div class="msg-err" id="err">Er ging iets mis. Stuur ons een e-mail via <a href="mailto:info@maximpeters.be">info@maximpeters.be</a>.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">
+    <img src="https://maximpeters.be/wp-content/uploads/2020/09/logo_grijs_zonderachtergrond.png" alt="Maxim Peters BV" />
+  </a>
+  <p>Plankeweidelaan 6 &nbsp;·&nbsp; <a href="tel:+32471303750">+32 471 30 37 50</a> &nbsp;·&nbsp; <a href="mailto:info@maximpeters.be">info@maximpeters.be</a></p>
+  <p>© <span id="yr"></span> Maxim Peters BV</p>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="ck-banner">
+  <span>Enkel functionele cookies.</span>
+  <button class="ck-btn" id="ckok">Akkoord</button>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  const hbg = document.getElementById('hbg'), mob = document.getElementById('mob');
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  mob.querySelectorAll('.mob-lnk').forEach(l => l.addEventListener('click', () => {
+    hbg.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow = '';
+  }));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.flt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.flt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      document.querySelectorAll('.pi').forEach(item => {
+        item.classList.toggle('hidden', f !== 'all' && !(item.dataset.cat || '').includes(f));
+      });
+    });
+  });
+
+  document.getElementById('cf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const form = e.target, btn = form.querySelector('.btn-send');
+    document.getElementById('ok').style.display = 'none';
+    document.getElementById('err').style.display = 'none';
+    btn.textContent = 'Versturen…'; btn.disabled = true;
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'VERVANG_DOOR_WEB3FORMS_KEY',
+          subject: 'Nieuw contactformulier – Maxim Peters BV',
+          from_name: form.naam.value,
+          email: form.email.value,
+          telefoon: form.tel.value,
+          dienst: form.dienst.value,
+          message: form.msg.value,
+        }),
+      });
+      const j = await r.json();
+      document.getElementById(j.success ? 'ok' : 'err').style.display = 'block';
+      if (j.success) form.reset();
+    } catch { document.getElementById('err').style.display = 'block'; }
+    btn.innerHTML = 'Verstuur bericht <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.disabled = false;
+  });
+
+  const ckb = document.getElementById('ck-banner');
+  if (localStorage.getItem('ck')) ckb.classList.add('gone');
+  document.getElementById('ckok').addEventListener('click', () => { localStorage.setItem('ck','1'); ckb.classList.add('gone'); });
+</script>
+</body>
+</html>
